@@ -27,9 +27,19 @@ CASES = [
     ("   Đáp số: 12", "12", False),
     ("Đáp số:  12", "12", False),
     ("Đáp số: 12\nKiểm tra lại hoàn tất.", "12", False),
+    ("Đáp số: 100-12", "-12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Biểu thức phép trừ chưa rút gọn ('Đáp số: 100-12') khi đáp án là '-12': "
+        "weak_verifier tách regex '-?[0-9]+' đọc nhầm toán tử trừ thành dấu âm của '-12' "
+        "nên chấm 1.0, còn verifier C1 chặn vì dòng cuối không phải số nguyên chuẩn."
+    ),
+    "text": "Đáp số: 100-12",
+    "answer": "-12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
